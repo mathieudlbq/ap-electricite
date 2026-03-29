@@ -1,0 +1,326 @@
+---
+const services = [
+  { num: '01', title: 'Câblage électrique', desc: 'Installation et rénovation de câblage électrique, électronique et informatique pour votre habitat.' },
+  { num: '02', title: 'Tableau électrique', desc: 'Changement, mise aux normes et dépannage de tableaux et armoires électriques.' },
+  { num: '03', title: 'Domotique', desc: 'Installation de systèmes domotiques pour une maison connectée, confortable et sécurisée.' },
+  { num: '04', title: 'Dépannage urgent', desc: 'Intervention rapide pour pannes, coupures et dysfonctionnements électriques.' },
+  { num: '05', title: 'Courant faible', desc: 'Câblage téléphonique, réseaux informatiques, courant faible pour particuliers.' },
+  { num: '06', title: 'Électricité bâtiment', desc: 'Installation complète en neuf et rénovation, mise en conformité, habilitation électrique.' },
+];
+const reviews = [
+  { name: 'Fabienne', quote: "Mr Passerieux est une personne sympathique et consciencieuse. Bon rapport qualité prix. Je recommande" },
+  { name: 'Corentin', quote: "M. Passerieux est intervenu ce matin pour un remplacement de VMC et quelques bricolages / nettoyage au passage. Il a été rapide, bienveillant et efficace.. en bref, professionnel au top 💪 C'est quelqu'un de très humain. Je recommande vivement !" },
+  { name: 'Regine', quote: "Nous avons fait appel à l'entreprise Ap, pour des travaux en électricité, travail très soigné, très professionnel, ponctuel, nous recommandons vivement Antoine pour ses prestations." },
+  { name: 'Florian', quote: "Électricien très sympathique et qui a suivi mon problème pendant deux mois concernant un problème d’impulsion des heures creuses. Il m’a vraiment suivi... Merci encore. Je recommande ce professionnel" },
+  { name: 'Alice', quote: "Nous avons choisi Antoine pour refaire entièrement l'électricité de notre nouvelle maison. Nous sommes très satisfaits de son travail. Ses conseils sont avisés, son travail est très propre, et Antoine a su être arrangeant. Merci encore !" },
+  { name: 'Jacques', quote: "Remplacement d'un tableau de répartition ancien et très encombré à l'origine de défauts électriques. Travail exécuté avec le souci de préserver l'état du lieu." },
+  { name: 'Valérie', quote: "Nous avons fait appel à M. Passerieux pour la mise aux normes de notre tableau électrique ainsi que pour l'installation d'une prise renforcée extérieure. Les échanges préparatoires ont été parfaits et le travail réalisé de qualité." },
+  { name: 'Nicolas', quote: "Nous avons fait refaire toute l'électricité de notre appartement et sommes très satisfaits de l'intervention. De plus, ses conseils et sa disponibilité sont plus qu'appréciable. Je recommande vivement." },
+];
+const allQuotes = [...reviews.slice(-2), ...reviews, ...reviews.slice(0, 2)];
+const days = [
+  { day: 'Lundi', time: '08h00 – 19h00', closed: false },
+  { day: 'Mardi', time: '08h00 – 19h00', closed: false },
+  { day: 'Mercredi', time: '08h00 – 19h00', closed: false },
+  { day: 'Jeudi', time: '08h00 – 19h00', closed: false },
+  { day: 'Vendredi', time: '08h00 – 19h00', closed: false },
+  { day: 'Samedi', time: 'Fermé', closed: true },
+  { day: 'Dimanche', time: 'Fermé', closed: true },
+];
+const star = '<svg viewBox="0 0 20 20" width="14" height="14"><path fill="#F59E0B" d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.49L10 13.47 5.06 16.1 6 10.61l-4-3.9 5.61-.87z"/></svg>';
+const bigStar = '<svg viewBox="0 0 20 20" width="20" height="20"><path fill="#F59E0B" d="M10 1l2.39 4.84L18 6.71l-4 3.9.94 5.49L10 13.47 5.06 16.1 6 10.61l-4-3.9 5.61-.87z"/></svg>';
+const bulb = `<svg width="28" height="28" viewBox="0 0 64 64" fill="none"><path d="M32 8C22.6 8 15 15.6 15 25c0 6.5 3.7 12.2 9 15v6.5a2 2 0 002 2h12a2 2 0 002-2V40c5.3-2.8 9-8.5 9-15 0-9.4-7.6-17-17-17z" stroke="#2EC4F6" stroke-width="3" fill="none"/><path d="M24 52h16M26 57h12" stroke="#2EC4F6" stroke-width="2.5" stroke-linecap="round"/><path d="M28 25a4 4 0 014-4" stroke="#2EC4F6" stroke-width="2" stroke-linecap="round"/></svg>`;
+---
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Electricité — Électricien à Nantes</title>
+<meta name="description" content="AP Electricité, votre électricien de confiance à Nantes. Câblage, domotique, dépannage, tableau électrique. 71 avis Google — 5/5.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="scroll-wire"></div>
+<nav class="nav" id="nav"><div class="nav-in">
+  <a href="#" class="logo"><Fragment set:html={bulb}/> AP Electricité</a>
+  <ul class="nav-links"><li><a href="#services">Services</a></li><li><a href="#avis">Avis</a></li><li><a href="#horaires">Horaires</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a href="tel:0675650791" class="nav-cta">06 75 65 07 91</a>
+  <button class="hamburger" id="hb" aria-label="Menu"><span/><span/><span/></button>
+</div></nav>
+<div class="mob" id="mm"><a href="#services">Services</a><a href="#avis">Avis</a><a href="#horaires">Horaires</a><a href="#contact">Contact</a><a href="tel:0675650791">Appeler</a></div>
+
+<section class="hero">
+  <div>
+    <h1><span class="line"><span>Votre électricien</span></span><span class="line"><span>de confiance</span></span><span class="line"><span><span class="acc">à Nantes.</span></span></span></h1>
+    <p class="hero-p">Câblage, domotique, dépannage, rénovation électrique. Intervention rapide, devis gratuit, travail soigné.</p>
+    <div class="hero-btns">
+      <a href="tel:0675650791" class="btn-fill">Appeler maintenant <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="#contact" class="btn-out">Devis gratuit</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo" id="hero-carousel">
+      <img src="/unnamed.webp" class="active" alt="Antoine Passerieux - AP Électricité" loading="eager">
+      <img src="/2020-12-06.webp" alt="Installation électrique">
+      <img src="/image copy.png" alt="Tableau électrique">
+      <img src="/image copy 2.png" alt="Dépannage">
+      <img src="/image copy 3.png" alt="Rénovation">
+      <img src="/image copy 4.png" alt="Électricien Nantes">
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="sec-top reveal"><div><div class="sec-tag">Prestations</div><h2 class="sec-title">Nos domaines d'expertise</h2></div><p class="sec-desc">Du dépannage d'urgence à l'installation domotique complète, on s'occupe de tout.</p></div>
+  <div class="sv-grid">{services.map((s,i)=>(<div class={`sv reveal-in rd${i+1}`}><div class="sv-num">{s.num}</div><h3>{s.title}</h3><p>{s.desc}</p></div>))}</div>
+</section>
+
+<section class="reviews" id="avis"><div class="reviews-inner">
+  <div class="reviews-header reveal">
+    <div><div class="sec-tag">Avis Google</div><h2 class="sec-title">Ce que disent nos clients</h2></div>
+    <div class="reviews-score"><div class="reviews-big">5.0</div><div><div class="reviews-stars" set:html={bigStar.repeat(5)}/><div class="reviews-count">71 avis sur Google</div></div></div>
+  </div>
+  <div class="q-wrap reveal" id="qw">
+    <button class="q-arrow q-prev" id="qp" aria-label="Précédent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="q-viewport">
+      <div class="q-track" id="qt">{allQuotes.map((r)=>(<div class="q-slide"><div class="q-mark">“</div><p class="q-text">{r.quote}</p><span class="q-name">{r.name}</span></div>))}</div>
+    </div>
+    <button class="q-arrow q-next" id="qn" aria-label="Suivant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
+  </div>
+</div></section>
+
+<section class="hours" id="horaires">
+  <div class="reveal"><div class="sec-tag">Informations pratiques</div><h2 class="sec-title">Horaires & infos</h2></div>
+  <div class="hours-grid">
+    <div class="reveal-up">{days.map(d=>(<div class={`hours-row ${d.closed?'closed':''}`}><span class="hours-day">{d.day}</span><span class="hours-time">{d.time}</span></div>))}</div>
+    <div class="hours-info reveal-in rd2">
+      <h3>Besoin d'un dépannage ?</h3>
+      <p>Pour toute urgence électrique, appelez-nous directement. Nous faisons notre maximum pour intervenir dans les meilleurs délais.</p>
+      <a href="tel:0675650791" class="btn-fill">Appeler — 06 75 65 07 91 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="reveal"><div class="sec-tag">Contact</div><h2 class="sec-title">Parlons de votre projet</h2></div>
+  <div class="contact-grid">
+    <div class="ct-items reveal">
+      <a href="tel:0675650791" class="ct reveal-up rd1">
+        <div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="ct-lab">Téléphone</div><div class="ct-val">06 75 65 07 91</div></div>
+      </a>
+      <a href="https://maps.google.com/?q=9+boulevard+de+Launay+44100+Nantes" target="_blank" rel="noopener" class="ct reveal-up rd2">
+        <div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="ct-lab">Adresse</div><div class="ct-val">9 boulevard de Launay, 44100 Nantes</div></div>
+      </a>
+      <div class="ct reveal-up rd3">
+        <div class="ct-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><div class="ct-lab">Horaires</div><div class="ct-val">Lundi – Vendredi : 8h – 19h</div></div>
+      </div>
+    </div>
+    <div class="c-form reveal rd2">
+      <div class="cf-h"><h3>Envoyer un message</h3><p>Réponse rapide garantie sous 24h.</p></div>
+      <div class="fr"><div class="fg"><label>Nom</label><input type="text" placeholder="Votre nom"></div><div class="fg"><label>Téléphone</label><input type="tel" placeholder="06 00 00 00 00"></div></div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="votre@email.com"></div>
+      <div class="fg"><label>Prestation</label><select><option disabled selected>Choisir une prestation…</option><option>Câblage électrique</option><option>Tableau électrique</option><option>Domotique</option><option>Dépannage urgent</option><option>Courant faible</option><option>Électricité bâtiment</option><option>Autre</option></select></div>
+      <div class="fg"><label>Message</label><textarea placeholder="Décrivez votre besoin en quelques mots…"></textarea></div>
+      <button class="btn-send">Envoyer ma demande <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:6px;vertical-align:middle"><line x1="22" y1="2" x2="11" y2="13"/><polyline points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-in">
+  <span class="f-logo">AP <span>Electricité</span></span>
+  <span class="f-t">Électricité générale — Nantes & métropole · SARL — RCS Nantes 852 299 932</span>
+  <span class="f-mojo">Réalisé par <a href="https://agencemojo.fr" target="_blank" rel="noopener">Agence Mojo</a></span>
+</div></footer>
+
+<script>
+const nav=document.getElementById('nav');window.addEventListener('scroll',()=>nav?.classList.toggle('scrolled',window.scrollY>60));
+const hb=document.getElementById('hb'),mm=document.getElementById('mm');hb?.addEventListener('click',()=>mm?.classList.toggle('open'));
+document.querySelectorAll('#mm a').forEach(a=>a.addEventListener('click',()=>mm?.classList.remove('open')));
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal, .reveal-up, .reveal-in').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e:Event){e.preventDefault();const t=document.querySelector(this.getAttribute('href')!);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}));
+// Infinite carousel — slide 1, show 2
+const qt=document.getElementById('qt') as HTMLElement;
+const vp=document.querySelector('.q-viewport') as HTMLElement;
+const slides=qt.querySelectorAll('.q-slide') as NodeListOf<HTMLElement>;
+const total=8,clones=2,gap=32;
+let pos=clones,busy=false;
+function setWidths(){const w=(vp.offsetWidth-gap)/2;slides.forEach(s=>{s.style.width=w+'px';s.style.marginRight=gap+'px'})}
+function getStep(){return (slides[0] as HTMLElement).offsetWidth+gap}
+function goTo(p:number,anim=true){if(!anim)qt.style.transition='none';else qt.style.transition='transform .5s cubic-bezier(.4,0,.2,1)';qt.style.transform=`translateX(-${p*getStep()}px)`;if(!anim)qt.offsetHeight}
+setWidths();goTo(pos,false);
+window.addEventListener('resize',()=>{setWidths();goTo(pos,false)});
+qt.addEventListener('transitionend',()=>{if(pos>=total+clones){pos=clones;goTo(pos,false)}if(pos<clones){pos=total+clones-1;goTo(pos,false)}busy=false});
+document.getElementById('qn')?.addEventListener('click',()=>{if(busy)return;busy=true;pos++;goTo(pos)});
+document.getElementById('qp')?.addEventListener('click',()=>{if(busy)return;busy=true;pos--;goTo(pos)});
+let autoI=setInterval(()=>{if(busy)return;busy=true;pos++;goTo(pos)},5000);
+document.getElementById('qw')?.addEventListener('mouseenter',()=>clearInterval(autoI));
+document.getElementById('qw')?.addEventListener('mouseleave',()=>{autoI=setInterval(()=>{if(busy)return;busy=true;pos++;goTo(pos)},5000)});
+let tx=0,sx=0;qt.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;sx=0},{passive:true});qt.addEventListener('touchmove',e=>{sx=e.touches[0].clientX-tx},{passive:true});qt.addEventListener('touchend',()=>{if(busy)return;if(Math.abs(sx)>40){busy=true;if(sx<0)pos++;else pos--;goTo(pos)}});
+// Click Spark effect
+document.addEventListener('click',e=>{const d=document.createElement('div');d.className='spark-wrap';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';for(let i=0;i<8;i++){const s=document.createElement('div');s.className='spark-ln';s.style.transform=`rotate(${i*45}deg)`;d.appendChild(s)}document.body.appendChild(d);setTimeout(()=>d.remove(),600)});
+// Scroll Wire progress
+const sw=document.querySelector('.scroll-wire') as HTMLElement;window.addEventListener('scroll',()=>{const p=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight))*100;if(sw)sw.style.height=p+'%'},{passive:true});
+// Subtle magnetic for main buttons
+// Subtle magnetic for main buttons
+document.querySelectorAll('.btn-fill, .logo').forEach(b=>{b.addEventListener('mousemove',e=>{const r=(b as HTMLElement).getBoundingClientRect();const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;(b as HTMLElement).style.transform=`translate(${x*0.12}px,${y*0.12}px) scale(1.015)`});b.addEventListener('mouseleave',()=>{ (b as HTMLElement).style.transform='' })});
+// Hero Photo Carousel - Staggered Shutter Reveal
+const hc=document.getElementById('hero-carousel');
+const hi=hc?.querySelectorAll('img');
+let cI=0, hH=false;
+if(hc && hi){
+  hc.addEventListener('mouseenter',()=>hH=true);
+  hc.addEventListener('mouseleave',()=>hH=false);
+  setInterval(()=>{
+    if(hH) return;
+    const nI=(cI+1)%hi.length;
+    hi[nI].style.zIndex='3';
+    hi[nI].style.opacity='1';
+    hi[nI].style.transition='clip-path 2.2s cubic-bezier(.16,1,.3,1)';
+    hi[nI].style.clipPath='inset(0 0 100% 0)'; // Start hidden from top
+
+    setTimeout(()=>{
+      hi[nI].style.clipPath='inset(0 0 0 0)';
+    },50);
+
+    setTimeout(()=>{
+      hi[cI].classList.remove('active');
+      hi[cI].style.opacity='0';
+      hi[cI].style.zIndex='1';
+      hi[nI].classList.add('active');
+      hi[nI].style.zIndex='2';
+      cI=nI;
+    },2300);
+  },8000);
+}
+</script>
+
+<style is:global>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--white:#fff;--bg:#FAFAF8;--off:#F0EFEC;--card:#F6F5F2;--dark:#0D0D0D;--mid:#444;--sub:#777;--faint:#CCC;--accent:#2EC4F6;--accent-dark:#1BA8D6;--accent-bg:rgba(46,196,246,.06);--accent-light:#E6F8FE;--star:#F59E0B}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .3s}
+.nav-in{max-width:1260px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between}
+.nav.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.05)}.nav.scrolled .nav-in{padding:12px 32px}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;font-weight:800;color:var(--dark);text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--sub);text-decoration:none;transition:color .2s}.nav-links a:hover{color:var(--accent)}
+.nav-cta{font-size:.82rem;font-weight:700;color:var(--accent);text-decoration:none;padding:10px 22px;border:1.5px solid var(--accent);border-radius:50px;position:relative;overflow:hidden;z-index:1;transition:color .3s}
+.nav-cta::before{content:'';position:absolute;top:0;left:0;width:0;height:100%;background:var(--accent);z-index:-1;transition:width .3s ease;border-radius:50px}.nav-cta:hover{color:#fff}.nav-cta:hover::before{width:100%}
+.hamburger{display:none;background:none;border:none;cursor:pointer;width:28px;height:20px;position:relative}
+.hamburger span{position:absolute;left:0;width:100%;height:2px;background:var(--dark)}.hamburger span:nth-child(1){top:0}.hamburger span:nth-child(2){top:9px}.hamburger span:nth-child(3){top:18px}
+.mob{display:none;position:fixed;inset:0;background:var(--white);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:24px}.mob.open{display:flex}
+.mob a{font-family:'Bricolage Grotesque',sans-serif;font-size:1.6rem;font-weight:700;color:var(--dark);text-decoration:none}
+.btn-fill{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:var(--accent);color:#fff;font-size:.9rem;font-weight:700;text-decoration:none;border-radius:50px;position:relative;overflow:hidden;z-index:1;border:none;cursor:pointer;transition:all 1.2s cubic-bezier(.16,1,.3,1)}
+.btn-fill::before{content:'';position:absolute;top:0;left:-120%;width:100%;height:100%;background:var(--dark);z-index:-1;transition:left 1.2s cubic-bezier(.16,1,.3,1);transform:skewX(-25deg)}.btn-fill:hover::before{left:120%}
+.btn-fill::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);z-index:1;transition:left 1.2s;transform:skewX(-25deg)}.btn-fill:hover::after{left:150%}
+.btn-fill:hover{box-shadow:0 15px 35px rgba(46,196,246,.3);transform:translateY(-3px)}
+
+.btn-out{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:transparent;color:var(--dark);font-size:.9rem;font-weight:700;text-decoration:none;border-radius:50px;border:2.2px solid var(--off);position:relative;overflow:hidden;z-index:1;transition:all 1.2s cubic-bezier(.16,1,.3,1)}
+.btn-out::before{content:'';position:absolute;top:0;left:-120%;width:100%;height:100%;background:var(--accent);z-index:-1;transition:left 1.2s cubic-bezier(.16,1,.3,1);transform:skewX(-25deg)}.btn-out:hover::before{left:120%}
+.btn-out:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-bg);transform:translateY(-3px)}
+.hero{padding:160px 32px 100px;max-width:1260px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800;line-height:1.06;letter-spacing:-1.5px;margin-bottom:18px}
+.hero h1 .line{display:block;overflow:hidden}.hero h1 .line span{display:block;opacity:0;transform:translateY(110%);animation:textUp .6s cubic-bezier(.19,1,.22,1) forwards}
+.hero h1 .line:nth-child(1) span{animation-delay:.3s}.hero h1 .line:nth-child(2) span{animation-delay:.42s}.hero h1 .line:nth-child(3) span{animation-delay:.54s}
+.hero h1 .acc{color:var(--accent)}
+.hero-p{font-size:1rem;color:var(--sub);line-height:1.75;max-width:440px;margin-bottom:32px;opacity:0;animation:fadeUp .6s .7s forwards}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fadeUp .6s .85s forwards}
+.hero-right{position:relative;opacity:0;animation:fadeUp .7s .5s forwards}
+.hero-photo{width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:20px}.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-strip{position:absolute;bottom:-24px;left:-20px;right:20px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.06);overflow:hidden;z-index:3}
+.hs{padding:18px;text-align:center;border-right:1px solid var(--off)}.hs:last-child{border-right:none}
+.hs-num{font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent)}.hs-lab{font-size:.7rem;color:var(--sub);font-weight:500;margin-top:2px}
+.services{padding:140px 32px 100px;max-width:1260px;margin:0 auto}
+.sec-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:16px}
+.sec-tag{font-size:.7rem;font-weight:700;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.sec-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.sec-desc{font-size:.88rem;color:var(--sub);max-width:340px;line-height:1.7;text-align:right}
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sv{background:var(--card);border-radius:16px;padding:32px 24px;position:relative;overflow:hidden;transition:all .35s;cursor:default}
+.sv:hover{background:var(--white);box-shadow:0 10px 32px rgba(0,0,0,.06);transform:translateY(-4px)}
+.sv-num{font-family:'Bricolage Grotesque',sans-serif;font-size:3.5rem;font-weight:800;color:var(--off);position:absolute;top:12px;right:16px;transition:color .35s}.sv:hover .sv-num{color:var(--accent-light)}
+.sv h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1rem;font-weight:700;margin-bottom:6px;position:relative;z-index:1}
+.sv p{font-size:.82rem;color:var(--sub);line-height:1.6;position:relative;z-index:1}
+.sv::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s}.sv:hover::after{transform:scaleX(1)}
+.reviews{padding:100px 32px;background:var(--bg)}.reviews-inner{max-width:1260px;margin:0 auto}
+.reviews-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.reviews-score{display:flex;align-items:center;gap:14px}
+.reviews-big{font-family:'Bricolage Grotesque',sans-serif;font-size:3rem;font-weight:800;color:var(--dark);line-height:1}
+.reviews-stars{display:flex;gap:2px}.reviews-count{font-size:.82rem;color:var(--sub);margin-top:3px}
+.q-wrap{position:relative;padding:0 56px}
+.q-viewport{overflow:hidden}
+.q-track{display:flex}
+.q-slide{flex-shrink:0;text-align:center;padding:28px 16px}
+.q-mark{font-family:'Bricolage Grotesque',serif;font-size:3rem;line-height:1;color:var(--accent);opacity:.4;margin-bottom:4px}
+.q-text{font-size:.95rem;color:var(--mid);line-height:1.8;font-style:italic;margin-bottom:16px}
+.q-name{font-size:.78rem;font-weight:700;color:var(--dark);text-transform:uppercase;letter-spacing:1.5px}
+.q-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:var(--white);border:1.5px solid var(--off);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--sub);box-shadow:0 2px 12px rgba(0,0,0,.06);transition:all .25s;z-index:2}.q-arrow:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 4px 20px rgba(46,196,246,.12)}
+.q-prev{left:0}.q-next{right:0}
+.hours{padding:100px 32px;max-width:1260px;margin:0 auto}
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:40px}
+.hours-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--off);font-size:.9rem}.hours-row:last-child{border-bottom:none}
+.hours-day{font-weight:600}.hours-time{color:var(--sub)}
+.hours-row.closed .hours-day{color:var(--accent-dark)}.hours-row.closed .hours-time{color:var(--accent-dark);font-weight:600}
+.hours-info{background:var(--card);border-radius:16px;padding:36px}
+.hours-info h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:12px}
+.hours-info p{font-size:.88rem;color:var(--sub);line-height:1.7;margin-bottom:16px}
+.contact{padding:120px 32px;background:var(--white)}
+.contact>*{max-width:1160px;margin-left:auto;margin-right:auto}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:96px;align-items:center;margin-top:56px}
+.ct-items{display:flex;flex-direction:column;gap:32px}
+.ct{display:flex;gap:20px;align-items:center;text-decoration:none;color:var(--dark);transition:all .3s;padding:12px 0}
+.ct-icon{color:var(--accent);transition:all .3s;flex-shrink:0}
+.ct-icon svg{width:20px;height:20px}.ct:hover .ct-icon{transform:translateX(5px)}
+.ct-lab{font-size:.68rem;font-weight:700;color:var(--sub);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.ct-val{font-size:1.05rem;font-weight:700;line-height:1.2;color:var(--dark)}
+.c-form{background:var(--white);border-radius:24px;padding:48px;border:1.5px solid var(--off);box-shadow:0 20px 60px rgba(0,0,0,.04)}
+.cf-h{margin-bottom:32px}.cf-h h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:6px}.cf-h p{font-size:.88rem;color:var(--sub)}
+.fg{margin-bottom:18px}.fg label{display:block;font-size:.72rem;font-weight:700;color:var(--dark);margin-bottom:7px;letter-spacing:.3px}
+.fg input,.fg textarea,.fg select{width:100%;background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:14px 16px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;color:var(--dark);outline:none;transition:all .2s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--accent);background:var(--white);box-shadow:0 0 0 4px rgba(46,196,246,.1)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--sub);opacity:.4}.fg textarea{resize:vertical;min-height:110px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn-send{width:100%;margin-top:8px;padding:20px;background:var(--accent);color:#fff;border:none;border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:800;cursor:pointer;position:relative;overflow:hidden;z-index:1;transition:all 1.2s cubic-bezier(.16,1,.3,1)}
+.btn-send::before{content:'';position:absolute;top:0;left:-120%;width:100%;height:100%;background:var(--dark);z-index:-1;transition:left 1.2s cubic-bezier(.16,1,.3,1);transform:skewX(-25deg)}.btn-send:hover::before{left:120%}
+.btn-send::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);z-index:1;transition:left 1.2s;transform:skewX(-25deg)}.btn-send:hover::after{left:150%}
+.btn-send:hover{box-shadow:0 20px 40px rgba(46,196,246,.3);transform:translateY(-4px)}
+footer{padding:28px 32px;background:var(--white);border-top:1px solid var(--off)}
+.footer-in{max-width:1260px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.f-logo{font-family:'Bricolage Grotesque',sans-serif;font-size:.88rem;font-weight:800;color:var(--dark)}.f-logo span{color:var(--accent)}
+.f-t{font-size:.75rem;color:var(--sub)}.f-mojo{font-size:.75rem;color:var(--sub)}.f-mojo a{color:var(--accent);text-decoration:none;font-weight:600;transition:opacity .2s}.f-mojo a:hover{opacity:.7}
+@keyframes textUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn { from{opacity:0;transform:scale(.95)} to{opacity:1;transform:scale(1)} }
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.19,1,.22,1),transform .9s cubic-bezier(.19,1,.22,1)}
+.reveal-up{opacity:0;transform:translateY(60px) rotate(1deg);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1)}
+.reveal-in{opacity:0;transform:scale(.92);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.reveal.vis,.reveal-up.vis,.reveal-in.vis{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}.rd5{transition-delay:.5s}.rd6{transition-delay:.6s}
+
+.hero-photo{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:20px;background:var(--off)}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:1}
+.hero-photo img.active{opacity:1;z-index:2}
+.sv:hover{transform:translateY(-6px) scale(1.01)}
+.btn-fill,.btn-out,.btn-send{transition:all .4s cubic-bezier(.16,1,.3,1)}
+.btn-fill:hover,.btn-out:hover,.btn-send:hover{transform:scale(1.02)}
+
+.scroll-wire{position:fixed;top:0;left:0;width:2px;height:0;background:linear-gradient(to bottom,var(--accent),#007BFF);box-shadow:0 0 10px var(--accent);z-index:999;pointer-events:none}
+.spark-wrap{position:fixed;z-index:1000;pointer-events:none}
+.spark-ln{position:absolute;top:0;left:0;width:1.5px;height:12px;background:var(--accent);border-radius:2px;opacity:0;transform-origin:top;animation:sparkOut .6s ease-out forwards}
+@keyframes sparkOut{0%{opacity:1;transform:rotate(var(--r)) translateY(0) scaleY(1)}100%{opacity:0;transform:rotate(var(--r)) translateY(30px) scaleY(0.2)}}
+/* Simplified spark logic animation */
+.spark-wrap div:nth-child(1){--r:0deg;animation-delay:0s} .spark-wrap div:nth-child(2){--r:45deg;animation-delay:0.02s} .spark-wrap div:nth-child(3){--r:90deg;animation-delay:0.04s} .spark-wrap div:nth-child(4){--r:135deg;animation-delay:0.06s} .spark-wrap div:nth-child(5){--r:180deg;animation-delay:0.08s} .spark-wrap div:nth-child(6){--r:225deg;animation-delay:0.1s} .spark-wrap div:nth-child(7){--r:270deg;animation-delay:0.12s} .spark-wrap div:nth-child(8){--r:315deg;animation-delay:0.14s}
+@media(max-width:1024px){.hero,.hours-grid,.contact-grid{grid-template-columns:1fr}.sv-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}.hamburger{display:block}.sec-desc{text-align:left}.hero-right{max-width:500px}.q-wrap{padding:0 48px}.hero-photo{animation:none}.scroll-wire{display:none}}
+@media(max-width:640px){.sv-grid{grid-template-columns:1fr}.hero-strip{grid-template-columns:1fr;left:0;right:0}.fr{grid-template-columns:1fr}.hero{padding:120px 20px 60px}.services,.reviews,.hours,.contact{padding-left:20px;padding-right:20px}.services{padding-top:100px}.footer-in{flex-direction:column;text-align:center}.q-wrap{padding:0 40px}}
+</style>
+
+</html>
